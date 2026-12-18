@@ -1,0 +1,11 @@
+{
+  "max_per_feed": 8,
+  "max_total": 40,
+  "feeds": [
+    {"name": "Sporx", "url": "https://www.sporx.com/rss/"},
+    {"name": "NTV Spor", "url": "https://www.ntv.com.tr/spor.rss"},
+    {"name": "Hürriyet Spor", "url": "https://www.hurriyet.com.tr/rss/spor"},
+    {"name": "Sabah Spor", "url": "https://www.sabah.com.tr/rss/spor.xml"},
+    {"name": "Fanatik", "url": "https://www.fanatik.com.tr/rss/anasayfa"}
+  ]
+}
