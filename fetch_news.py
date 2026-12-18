@@ -27,25 +27,63 @@ def clean(text):
 
 def category(title):
     t = title.lower()
-    if any(k in t for k in ("basketbol", "nba", "euroleague", "potanın")):
+    if any(k in t for k in ("basketbol", "nba", "euroleague", "euroleague", "anadolu efes", "basketbol süper", "potanın", "bsl", "fıba", "fiba")):
         return "basketbol"
     if any(k in t for k in ("voleybol", "sultanlar", "filenin")):
         return "voleybol"
     return "futbol"
 
 
+def parse_items(raw):
+    """Önce düzgün XML, olmazsa bozuk XML için toleranslı ayrıştırma."""
+    rows = []
+    try:
+        root = ET.fromstring(raw)
+        for it in root.iter("item"):
+            rows.append((it.findtext("title"), it.findtext("link"),
+                         it.findtext("pubDate"), it.findtext("description")))
+        return rows
+    except ET.ParseError:
+        pass
+    text = raw.decode("utf-8", "replace")
+    def tag(block, name):
+        m = re.search(r"<%s[^>]*>(.*?)</%s>" % (name, name), block, re.S)
+        if not m:
+            return ""
+        v = m.group(1).strip()
+        c = re.match(r"<!\[CDATA\[(.*?)\]\]>$", v, re.S)
+        return c.group(1) if c else v
+    for block in re.findall(r"<item[ >].*?</item>", text, re.S):
+        rows.append((tag(block, "title"), tag(block, "link"),
+                     tag(block, "pubDate"), tag(block, "description")))
+    return rows
+
+
 def fetch_feed(feed, limit):
-    req = urllib.request.Request(feed["url"], headers=UA)
-    with urllib.request.urlopen(req, timeout=25) as r:
-        root = ET.fromstring(r.read())
+    urls = feed.get("urls") or [feed["url"]]
+    last = None
+    for url in urls:
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=25) as r:
+                rows = parse_items(r.read())
+            if rows:
+                break
+        except Exception as e:
+            last = e
+            rows = []
+    else:
+        raise last or RuntimeError("haber bulunamadı")
+    if not rows:
+        raise last or RuntimeError("haber bulunamadı")
     out = []
-    for it in root.iter("item"):
-        title = clean(it.findtext("title"))
-        link = (it.findtext("link") or "").strip()
+    for title, link, pub, desc in rows:
+        title = clean(title)
+        link = (link or "").strip()
         if not title or not link:
             continue
         try:
-            when = parsedate_to_datetime(it.findtext("pubDate")).astimezone(timezone.utc)
+            when = parsedate_to_datetime(pub).astimezone(timezone.utc)
         except Exception:
             when = datetime.now(timezone.utc)
         out.append({
@@ -54,7 +92,7 @@ def fetch_feed(feed, limit):
             "link": link,
             "source": feed["name"],
             "published": when.isoformat(),
-            "text": clean(it.findtext("description"))[:600],
+            "text": clean(desc)[:600],
         })
         if len(out) >= limit:
             break

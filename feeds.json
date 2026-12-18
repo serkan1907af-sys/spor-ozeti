@@ -1,11 +1,55 @@
 {
-  "max_per_feed": 8,
-  "max_total": 40,
-  "feeds": [
-    {"name": "Sporx", "url": "https://www.sporx.com/rss/"},
-    {"name": "NTV Spor", "url": "https://www.ntv.com.tr/spor.rss"},
-    {"name": "Hürriyet Spor", "url": "https://www.hurriyet.com.tr/rss/spor"},
-    {"name": "Sabah Spor", "url": "https://www.sabah.com.tr/rss/spor.xml"},
-    {"name": "Fanatik", "url": "https://www.fanatik.com.tr/rss/anasayfa"}
-  ]
+ "max_per_feed": 8,
+ "max_total": 40,
+ "feeds": [
+  {
+   "name": "Sporx",
+   "urls": [
+    "https://www.sporx.com/rss/",
+    "https://www.sporx.com/rss/futbol.xml",
+    "https://www.sporx.com/rss/anasayfa.xml",
+    "https://www.sporx.com/_rss/futbol.xml"
+   ]
+  },
+  {
+   "name": "NTV Spor",
+   "urls": [
+    "https://www.ntv.com.tr/spor.rss",
+    "https://www.ntvspor.net/rss",
+    "https://www.ntv.com.tr/sporskor.rss"
+   ]
+  },
+  {
+   "name": "Hürriyet Spor",
+   "urls": [
+    "https://www.hurriyet.com.tr/rss/spor"
+   ]
+  },
+  {
+   "name": "Sabah Spor",
+   "urls": [
+    "https://www.sabah.com.tr/rss/spor.xml"
+   ]
+  },
+  {
+   "name": "Fanatik",
+   "urls": [
+    "https://www.fanatik.com.tr/rss/anasayfa",
+    "https://www.fanatik.com.tr/rss/futbol"
+   ]
+  },
+  {
+   "name": "Habertürk Spor",
+   "urls": [
+    "https://www.haberturk.com/rss/spor.xml"
+   ]
+  },
+  {
+   "name": "Fotomaç",
+   "urls": [
+    "https://www.fotomac.com.tr/rss/anasayfa.xml",
+    "https://www.fotomac.com.tr/rss/futbol.xml"
+   ]
+  }
+ ]
 }
